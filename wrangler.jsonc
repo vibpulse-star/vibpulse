@@ -12,7 +12,9 @@
   "vars": {
     "SITE_URL": "https://gap-mining.example",
     "ACCESS_TEAM_DOMAIN": "https://YOURTEAM.cloudflareaccess.com",
-    "MAIL_FROM": "Gap-Mining <login@gap-mining.example>"
+    "MAIL_FROM": "Gap-Mining <login@gap-mining.example>",
+    "VAULT_KEY": "guides/starter.pdf"
+    // Add VAULT_URL (the vibpulse-api Worker URL that `wrangler deploy` prints) to show the download link.
   }
   // secrets (wrangler secret put): STRIPE_SECRET_KEY, STRIPE_PRICE_ID, SESSION_SECRET,
   // ACCESS_AUD, SKILL_SNAPSHOT_TOKEN, RESEND_API_KEY
