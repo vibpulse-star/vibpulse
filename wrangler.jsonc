@@ -7,12 +7,14 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "workers_dev": false, // only the custom domain, which Cloudflare Access protects
   "d1_databases": [
-    { "binding": "DB", "database_name": "vibpulse", "database_id": "REPLACE_AFTER_wrangler_d1_create", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "vibpulse", "database_id": "2d76570b-1161-45db-8108-8af1c6cf2a90", "migrations_dir": "migrations" }
   ],
   "vars": {
     "SITE_URL": "https://gap-mining.example",
     "ACCESS_TEAM_DOMAIN": "https://YOURTEAM.cloudflareaccess.com",
-    "MAIL_FROM": "Gap-Mining <login@gap-mining.example>"
+    "MAIL_FROM": "Gap-Mining <login@gap-mining.example>",
+    "VAULT_KEY": "guides/starter.pdf"
+    // Add VAULT_URL (the vibpulse-api Worker URL that `wrangler deploy` prints) to show the download link.
   }
   // secrets (wrangler secret put): STRIPE_SECRET_KEY, STRIPE_PRICE_ID, SESSION_SECRET,
   // ACCESS_AUD, SKILL_SNAPSHOT_TOKEN, RESEND_API_KEY
