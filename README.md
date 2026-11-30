@@ -18,7 +18,7 @@ Design decisions are recorded in `docs/council-design.md`.
 5. **Stripe**: create a recurring £149/month price, turn on the Customer Portal (allow cancellation), and copy the `price_…` id. No webhook is needed: access is checked live against Stripe.
 6. **Email (sign-in links for returning subscribers)**: in Resend, verify the domain in `MAIL_FROM` and create an API key.
 7. **Secrets**: run `npx wrangler secret put <NAME>` for each of `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `SESSION_SECRET` (32+ random chars), `ACCESS_AUD`, `SKILL_SNAPSHOT_TOKEN` (32+ random chars) and `RESEND_API_KEY`.
-8. `npm run deploy`. For local testing: copy `.dev.vars.example` to `.dev.vars`, then run `npx wrangler d1 migrations apply vibpulse --local` and `npm run preview`.
+8. `npm run deploy` (builds through `build.command` in `wrangler.jsonc`, then deploys). For local testing: copy `.dev.vars.example` to `.dev.vars`, then run `npx wrangler d1 migrations apply vibpulse --local` and `npm run preview`.
 9. **Windows PC**: run `.\setup-desktop.ps1 -SiteUrl https://<domain> -Token <SKILL_SNAPSHOT_TOKEN>`. It installs Git and Node and registers an hourly Skill Tree snapshot. Only skill names and descriptions leave the PC.
 
 ## How access works
