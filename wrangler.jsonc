@@ -2,9 +2,6 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "vibpulse",
   "main": ".open-next/worker.js",
-  // `wrangler deploy` runs this first. Cloudflare Workers Builds runs `npm run build`
-  // (next build only) and then `wrangler deploy`, so without it .open-next/worker.js does not exist.
-  "build": { "command": "npx opennextjs-cloudflare build" },
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },

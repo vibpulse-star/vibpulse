@@ -18,7 +18,7 @@ Design decisions are recorded in `docs/council-design.md`.
 5. **Stripe**: create a recurring £149/month price, turn on the Customer Portal (allow cancellation), and copy the `price_…` id. No webhook is needed: access is checked live against Stripe.
 6. **Email (sign-in links for returning subscribers)**: in Resend, verify the domain in `MAIL_FROM` and create an API key.
 7. **Secrets**: run `npx wrangler secret put <NAME>` for each of `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `SESSION_SECRET` (32+ random chars), `ACCESS_AUD`, `SKILL_SNAPSHOT_TOKEN` (32+ random chars) and `RESEND_API_KEY`.
-8. `npm run deploy` (builds through `build.command` in `wrangler.jsonc`, then deploys). For local testing: copy `.dev.vars.example` to `.dev.vars`, then run `npx wrangler d1 migrations apply vibpulse --local` and `npm run preview`.
+8. `npm run deploy` (runs `npm run build`, then `wrangler deploy`). On Cloudflare Workers Builds, set the build command to `npm run build` and the deploy command to `npx wrangler deploy`; Workers Builds ignores `build.command` in `wrangler.jsonc`. For local testing: copy `.dev.vars.example` to `.dev.vars`, then run `npx wrangler d1 migrations apply vibpulse --local` and `npm run preview`.
 9. **Windows PC**: run `.\setup-desktop.ps1 -SiteUrl https://<domain> -Token <SKILL_SNAPSHOT_TOKEN>`. It installs Git and Node and registers an hourly Skill Tree snapshot. Only skill names and descriptions leave the PC.
 
 ## How access works
@@ -29,7 +29,7 @@ Design decisions are recorded in `docs/council-design.md`.
 Write gaps in War Room → New gap. Score each factor 0–10. The weighted score uses .25/.20/.20/.15/.20, and you can only publish at ≥7. Tick "Free public sample" for the landing-page teaser.
 
 ## Checks
-`npm test` covers the score formula, signed-token tampering, purpose and expiry, and snapshot validation. `npm run build` runs the type-check.
+`npm test` covers the score formula, signed-token tampering, purpose and expiry, and snapshot validation. `npm run build` runs the OpenNext build, which runs `next build` and its type-check, and writes `.open-next/worker.js`.
 
 ## Before taking money
 - Fill in every `[BRACKET]` in `app/legal/*`.
