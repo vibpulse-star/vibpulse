@@ -20,3 +20,32 @@ table { width:100%; border-collapse: collapse; } td, th { text-align:left; paddi
 .tree ul { list-style:none; margin:0; padding-left:24px; border-left:1px solid var(--line); }
 .tree li { margin:8px 0; position:relative; } .tree li::before { content:"── "; color: var(--line); position:absolute; left:-24px; }
 footer { padding: 24px 16px; border-top:1px solid var(--line); font-size:14px; }
+/* War Room "OS" HUD. Scoped to .os so public pages keep the site brand. */
+.os { --accent:#4fd8ff; --fg:#dff6ff; --muted:#8fb4c4; --line:#16384a; --card:rgba(79,216,255,.05);
+  background: radial-gradient(ellipse at 50% 30%, #0b2433 0%, #03090e 70%); color:var(--fg);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; padding:16px; min-height:100vh; }
+.os h1, .os h2, .os a, .os .stat { color:var(--accent); }
+.os button { background:var(--accent); }
+.os button.ghost { background:transparent; color:var(--accent); border-color:var(--accent); }
+.os input, .os textarea, .os select { background:#02070b; border-color:var(--line); color:var(--fg); }
+.os :focus-visible { outline-color:var(--accent); }
+.os-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+.os-top h1 { letter-spacing:.2em; font-size:20px; }
+.os-panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:0 0 16px; }
+.os-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:16px; }
+.os-grid { display:grid; grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.3fr) minmax(260px, 1.2fr); gap:16px; align-items:start; }
+@media (max-width: 960px) { .os-grid { grid-template-columns: 1fr; } .os-core { order:-1; } }
+.os-list { list-style:none; margin:16px 0; padding:0; } .os-list li { padding:8px 0; border-bottom:1px solid var(--line); }
+.os-when { float:right; font-size:13px; color:var(--accent); }
+.os-small { font-size:13px; }
+.os-core { text-align:center; padding:24px 8px; }
+.os-orb { width:180px; height:180px; margin:0 auto 24px; border-radius:50%; display:grid; place-items:center;
+  border:2px dashed var(--accent); box-shadow:0 0 40px rgba(79,216,255,.35), inset 0 0 40px rgba(79,216,255,.2); animation: os-spin 24s linear infinite; }
+.os-orb > div { width:64px; height:64px; border-radius:50%; background:radial-gradient(circle, #fff 0%, var(--accent) 45%, transparent 75%);
+  animation: os-pulse 2.4s ease-in-out infinite; }
+@keyframes os-spin { to { transform: rotate(360deg); } }
+@keyframes os-pulse { 50% { transform: scale(1.25); opacity:.7; } }
+@media (prefers-reduced-motion: reduce) { .os-orb, .os-orb > div { animation:none; } }
+.os details summary { cursor:pointer; color:var(--accent); font-weight:bold; }
+main.os { max-width:1400px; }
+.os h2 { margin-top:0; font-size:18px; letter-spacing:.05em; }
